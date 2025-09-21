@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#101010"
+    android:padding="10dp">
+
+    <!-- 🔹 Header with Background Image + Overlap Carousel -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_marginBottom="25dp">
+
+        <!-- Background Image -->
+        <ImageView
+            android:id="@+id/headerImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/logg" />
+
+        <!-- Greeting + Search -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/txtGreeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hi, Horry Belia"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="10dp" />
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/serviceSearch"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:background="@drawable/searchview_bg"
+                android:iconifiedByDefault="false"
+                android:queryHint="Search services..." />
+        </LinearLayout>
+
+        <!-- 🔽 Carousel Overlapping Bottom -->
+        <HorizontalScrollView
+            android:id="@+id/serviceCarouselScroll"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:scrollbars="none"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="-20dp">
+
+            <LinearLayout
+                android:id="@+id/serviceCarousel"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+    </FrameLayout>
+
+    <!-- 🔽 Services List -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/servicesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+</LinearLayout>

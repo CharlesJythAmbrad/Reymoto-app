@@ -1,0 +1,22 @@
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <objectAnimator
+        android:propertyName="translationY"
+        android:duration="1000"
+        android:valueFrom="-100"
+        android:valueTo="500"
+        android:valueType="floatType" />
+
+    <objectAnimator
+        android:propertyName="scaleX"
+        android:duration="1000"
+        android:valueFrom="1"
+        android:valueTo="10"
+        android:startOffset="500" />
+
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:duration="1000"
+        android:valueFrom="1"
+        android:valueTo="10"
+        android:startOffset="500" />
+</set>

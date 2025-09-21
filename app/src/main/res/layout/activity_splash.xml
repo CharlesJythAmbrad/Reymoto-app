@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradientcolor"
+    android:gravity="center">
+
+    <!-- App Logo -->
+    <ImageView
+        android:id="@+id/logo"
+        android:src="@mipmap/my_new_icon_round"
+        android:layout_centerInParent="true"
+        android:layout_width="120dp"
+        android:layout_height="120dp" />
+
+    <!-- Loading Text + Dots -->
+    <LinearLayout
+        android:id="@+id/loadingLayout"
+        android:layout_below="@id/logo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <!-- Loading text -->
+        <TextView
+            android:id="@+id/loadingText"
+            android:text="Loading"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- Slightly bigger normal dots -->
+        <TextView
+            android:id="@+id/dot1"
+            android:text="."
+            android:textSize="26sp"
+            android:textColor="#FFFFFF"
+            android:layout_margin="1dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/dot2"
+            android:text="."
+            android:textSize="26sp"
+            android:textColor="#FFFFFF"
+            android:layout_margin="1dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/dot3"
+            android:text="."
+            android:textSize="26sp"
+            android:textColor="#FFFFFF"
+            android:layout_margin="1dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+</RelativeLayout>

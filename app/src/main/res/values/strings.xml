@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">MyLogin</string>
+
+
+
+    <!-- your other strings -->
+    <string name="cancel_booking">Cancel Booking</string>
+    <string name="booked_completed">Booked: %1$s\nCompleted: %2$s</string>
+    <string name="booked_canceled">Booked: %1$s\nCanceled: %2$s</string>
+</resources>

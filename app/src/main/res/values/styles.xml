@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="BottomNavStyle">
+        <item name="android:layout_gravity">bottom</item>
+        <item name="android:background">#F00606</item> <!-- Customize background color -->
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+
+
+    </style>
+    <style name="CustomDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:background">#3C1414</item> <!-- Dark Red -->
+    </style>
+
+
+</resources>
+

@@ -1,0 +1,17 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background layer (optional, remove if not needed) -->
+    <item android:drawable="@android:color/transparent" />
+
+    <!-- Your icon, resized -->
+    <item
+        android:width="20dp"
+        android:height="20dp"
+        android:gravity="center">
+        <bitmap
+            android:src="@drawable/profile_nav"
+            android:gravity="center"
+            android:antialias="true" />
+    </item>
+
+</layer-list>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:padding="20dp">
+
+    <!-- Title -->
+<TextView
+android:id="@+id/dialogTitle"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Terms and Conditions"
+android:textColor="@color/statusCanceled"
+android:textSize="25dp"
+android:textStyle="bold"
+android:layout_marginBottom="10dp" />
+
+    <!-- Message -->
+
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:lineSpacingExtra="6dp"
+        android:text="By using this app, you agree to our Terms and Conditions." />
+
+
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:lineSpacingExtra="6dp"
+        android:text="" />
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:lineSpacingExtra="6dp"
+        android:text="1. You must provide accurate information." />
+
+
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:lineSpacingExtra="6dp"
+        android:text="2. Your account is your responsibility." />
+
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:lineSpacingExtra="6dp"
+        android:text="3. Do not use the app for unlawful purposes." />
+
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:lineSpacingExtra="6dp"
+        android:text="" />
+
+
+
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:lineSpacingExtra="6dp"
+        android:text="For more details, contact support." />
+
+    <!-- OK Button -->
+<Button
+android:id="@+id/btnOk"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:text="OK"
+android:backgroundTint="#5CB222"
+android:textColor="@android:color/white"
+android:layout_marginTop="15dp" />
+
+    </LinearLayout>
