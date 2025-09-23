@@ -10,6 +10,9 @@
     <color name="statusCompleted">#00FF66</color>
     <color name="statusCanceled">#B31218</color>
 
+    <color name="red">#DA0303</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="statusRequest">#33B5E5</color>
 
     <color name="successGreen">#2EE65F</color>
 </resources>

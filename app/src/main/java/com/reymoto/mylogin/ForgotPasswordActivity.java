@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -33,7 +33,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         EditText emailInput = findViewById(R.id.emailEditText);
         Button resetButton = findViewById(R.id.resetPasswordButton);
-        ImageButton backToLogin = findViewById(R.id.backButton);
+        TextView backToLogin = findViewById(R.id.backButton); // ✅ updated type
 
         // ✅ Reset Password Button
         resetButton.setOnClickListener(v -> {
@@ -47,8 +47,10 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         // ✅ Back to Login
         backToLogin.setOnClickListener(v -> {
+            // Go back to LoginActivity
             Intent intent = new Intent(ForgotPasswordActivity.this, LoginActivity.class);
             startActivity(intent);
+            finish(); // Optional: close current activity
         });
     }
 

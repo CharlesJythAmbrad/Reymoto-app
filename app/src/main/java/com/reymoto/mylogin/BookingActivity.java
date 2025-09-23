@@ -1,11 +1,17 @@
 package com.reymoto.mylogin;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TimePicker;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -40,36 +46,46 @@ public class BookingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_booking);
 
+        // 🔹 Initialize UI components
         btnConfirmBooking = findViewById(R.id.btnConfirmBooking);
-        datePicker = findViewById(R.id.datePicker);
-        timePicker = findViewById(R.id.timePicker);
-        timePicker.setIs24HourView(false); // 12-hour format with AM/PM
+        datePicker       = findViewById(R.id.datePicker);
+        timePicker       = findViewById(R.id.timePicker);
+        timePicker.setIs24HourView(false); // use 12-hour format
 
-        // Get values from Intent
+        // 🔹 Back button
+        TextView backButton = findViewById(R.id.backButton);
+        backButton.setOnClickListener(v -> finish());
+
+        // 🔹 Retrieve IDs from intent
         serviceId = getIntent().getIntExtra("service_id", -1);
-        userId = getIntent().getIntExtra("user_id", -1);
-
-        Log.d("BookingDebug", "serviceId=" + serviceId + ", userId=" + userId);
+        userId    = getIntent().getIntExtra("user_id", -1);
 
         btnConfirmBooking.setOnClickListener(v -> {
-            int day = datePicker.getDayOfMonth();
-            int month = datePicker.getMonth();
-            int year = datePicker.getYear();
-            int hour = timePicker.getHour();
+            btnConfirmBooking.setEnabled(false);
+
+            int day    = datePicker.getDayOfMonth();
+            int month  = datePicker.getMonth();
+            int year   = datePicker.getYear();
+            int hour   = timePicker.getHour();
             int minute = timePicker.getMinute();
 
             Calendar selected = Calendar.getInstance();
             selected.set(year, month, day, hour, minute);
 
-            // Block Sundays
+            // ✅ Block Sundays
             if (selected.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY) {
-                Toast.makeText(this, "Bookings not allowed on Sundays!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this,
+                        "❌ Bookings are not allowed on Sundays.",
+                        Toast.LENGTH_SHORT
+                ).show();
+                btnConfirmBooking.setEnabled(true);
                 return;
             }
 
+            // Format date and time
             String bookingDate = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                     .format(selected.getTime());
-
             String bookingTime = new SimpleDateFormat("hh:mm a", Locale.getDefault())
                     .format(selected.getTime());
 
@@ -79,7 +95,7 @@ public class BookingActivity extends AppCompatActivity {
 
     private void sendBookingRequest(int userId, int serviceId, String bookingDate, String bookingTime) {
         if (userId <= 0 || serviceId <= 0 || bookingDate.isEmpty() || bookingTime.isEmpty()) {
-            Toast.makeText(this, "Invalid booking parameters", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Invalid booking parameters.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -90,40 +106,41 @@ public class BookingActivity extends AppCompatActivity {
                     Log.d("BookingResponse", response);
                     try {
                         JSONObject json = new JSONObject(response);
-                        String message = json.optString("message", "No message returned");
-                        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                        boolean success = json.optBoolean("success", false);
+                        String message  = json.optString("message", "No message returned");
 
-                        // ✅ Redirect to MainActivity -> HomeFragment after success
-                        Intent intent = new Intent(BookingActivity.this, MainActivity.class);
-                        intent.putExtra("openFragment", "home");
-                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                        startActivity(intent);
-                        finish();
+                        if (success) {
+                            showSuccessDialog(message);
+                        } else {
+                            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                            btnConfirmBooking.setEnabled(true);
+                        }
                     } catch (JSONException e) {
                         Toast.makeText(this, "Parse error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        btnConfirmBooking.setEnabled(true);
                     }
-
                 },
                 error -> {
-                    String message = "Unknown error";
+                    String msg = "Unknown error";
                     if (error.networkResponse != null) {
-                        message = "Code: " + error.networkResponse.statusCode +
+                        msg = "Code: " + error.networkResponse.statusCode +
                                 " | Response: " + new String(error.networkResponse.data);
                     } else if (error.getCause() != null) {
-                        message = "Cause: " + error.getCause();
+                        msg = "Cause: " + error.getCause();
                     } else if (error.getMessage() != null) {
-                        message = error.getMessage();
+                        msg = error.getMessage();
                     }
-                    Toast.makeText(this, "Volley Error: " + message, Toast.LENGTH_LONG).show();
-                    Log.e("BookingError", message, error);
+                    Toast.makeText(this, "Volley Error: " + msg, Toast.LENGTH_LONG).show();
+                    Log.e("BookingError", msg, error);
+                    btnConfirmBooking.setEnabled(true);
                 }) {
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<>();
-                params.put("user_id", String.valueOf(userId));
-                params.put("service_id", String.valueOf(serviceId));
+                params.put("user_id",     String.valueOf(userId));
+                params.put("service_id",  String.valueOf(serviceId));
                 params.put("booking_date", bookingDate);
-                params.put("booking_time", bookingTime); // ✅ send time
+                params.put("booking_time", bookingTime);
                 Log.d("BookingParams", params.toString());
                 return params;
             }
@@ -136,5 +153,42 @@ public class BookingActivity extends AppCompatActivity {
         ));
 
         queue.add(request);
+    }
+
+    /**
+     * ✅ Animated success dialog that fades in,
+     *    stays for 1.5s, then returns to MainActivity.
+     */
+    private void showSuccessDialog(String message) {
+        Dialog dialog = new Dialog(this, android.R.style.Theme_Translucent_NoTitleBar);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_booking_success, null);
+        TextView txtMsg = view.findViewById(R.id.txtSuccessMsg);
+        txtMsg.setText(message);
+        dialog.setContentView(view);
+        dialog.setCancelable(false);
+        dialog.show();
+
+        // Fade & scale animation
+        view.setScaleX(0.7f);
+        view.setScaleY(0.7f);
+        view.setAlpha(0f);
+        view.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(400)
+                .start();
+
+        // Dismiss after delay and navigate back
+        new Handler().postDelayed(() -> {
+            dialog.dismiss();
+            Intent intent = new Intent(BookingActivity.this, MainActivity.class);
+            intent.putExtra("service_id", serviceId);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        }, 1500);
     }
 }

@@ -24,14 +24,8 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/logg" />
 
-            <ImageView
-                android:id="@+id/logoImage"
-                android:layout_width="118dp"
-                android:layout_height="122dp"
-                android:layout_gravity="center"
-                android:contentDescription="Logo"
-                android:scaleType="fitCenter"
-                android:src="@drawable/logo" />
+
+
 
             <LinearLayout
                 android:id="@+id/titleContainer"

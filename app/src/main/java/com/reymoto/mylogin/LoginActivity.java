@@ -3,8 +3,8 @@ package com.reymoto.mylogin;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -25,7 +25,7 @@ public class LoginActivity extends AppCompatActivity {
     EditText emailEditText, passwordEditText;
     Button signInButton, signUpLink;
     TextView forgotPasswordButton;
-
+    ImageView ivTogglePassword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,9 +35,32 @@ public class LoginActivity extends AppCompatActivity {
         // Bind views
         emailEditText = findViewById(R.id.emailEditText);
         passwordEditText = findViewById(R.id.passwordEditText);
+        ivTogglePassword = findViewById(R.id.iv_toggle_password);
         signInButton = findViewById(R.id.signInButton);
         signUpLink = findViewById(R.id.signUpLink);
         forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
+
+        // Set initial password input type
+        passwordEditText.setInputType(android.text.InputType.TYPE_CLASS_TEXT |
+                android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+
+        // Toggle password visibility
+        ivTogglePassword.setOnClickListener(v -> {
+            if ((passwordEditText.getInputType() &
+                    android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD) ==
+                    android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD) {
+                // Currently visible → mask it
+                passwordEditText.setInputType(android.text.InputType.TYPE_CLASS_TEXT |
+                        android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                ivTogglePassword.setImageResource(R.drawable.ic_eye_closed);
+            } else {
+                // Currently masked → unmask it
+                passwordEditText.setInputType(android.text.InputType.TYPE_CLASS_TEXT |
+                        android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                ivTogglePassword.setImageResource(R.drawable.ic_eye_open);
+            }
+            passwordEditText.setSelection(passwordEditText.getText().length()); // cursor stays at end
+        });
 
         // Handle login
         signInButton.setOnClickListener(v -> {
@@ -46,12 +69,10 @@ public class LoginActivity extends AppCompatActivity {
 
             if (email.isEmpty() || password.isEmpty()) {
                 showMessageDialog(false, "Please enter email and password");
-            }  else {
+            } else {
                 loginUser(email, password);
             }
         });
-
-
 
         // Forgot Password
         forgotPasswordButton.setOnClickListener(v -> {
@@ -82,7 +103,6 @@ public class LoginActivity extends AppCompatActivity {
                             String firstName = (user != null) ? user.optString("first_name") : "";
                             String lastName  = (user != null) ? user.optString("last_name") : "";
 
-                            // 🔹 Save user_id & details in SharedPreferences
                             getSharedPreferences("MyAppPrefs", MODE_PRIVATE)
                                     .edit()
                                     .putString("user_id", userId)

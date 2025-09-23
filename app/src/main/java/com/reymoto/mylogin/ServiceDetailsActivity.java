@@ -23,7 +23,7 @@ public class ServiceDetailsActivity extends AppCompatActivity {
 
         // Views
         ImageView image = findViewById(R.id.detailImage);
-        ImageView btnBack = findViewById(R.id.btnBack);
+        TextView btnBack = findViewById(R.id.btnBack); // ✅ updated type to TextView
         TextView name = findViewById(R.id.detailName);
         TextView price = findViewById(R.id.detailPrice);
         TextView desc = findViewById(R.id.detailDescription);
@@ -33,6 +33,7 @@ public class ServiceDetailsActivity extends AppCompatActivity {
         TextView engineer = findViewById(R.id.detailEngineer);
         Button btnBookNow = findViewById(R.id.btnBookNow);
 
+        // Back button click
         btnBack.setOnClickListener(v -> onBackPressed());
 
         // ✅ Get serviceId safely
@@ -65,11 +66,11 @@ public class ServiceDetailsActivity extends AppCompatActivity {
         warranty.setText(warrantyStr);
         engineer.setText(engineerStr);
 
+        // Book Now click
         btnBookNow.setOnClickListener(v -> {
             // 🔹 Read user ID from SharedPreferences
             SharedPreferences prefs = getSharedPreferences("MyAppPrefs", MODE_PRIVATE);
             String userIdStr = prefs.getString("user_id", null);
-            android.util.Log.d("ServiceDetails", "Retrieved user_id: " + userIdStr);
 
             if (userIdStr == null || userIdStr.isEmpty()) {
                 Toast.makeText(this, "User not logged in!", Toast.LENGTH_SHORT).show();
@@ -81,12 +82,8 @@ public class ServiceDetailsActivity extends AppCompatActivity {
                 userId = Integer.parseInt(userIdStr);
             } catch (NumberFormatException e) {
                 Toast.makeText(this, "Invalid user ID!", Toast.LENGTH_SHORT).show();
-                android.util.Log.e("ServiceDetails", "userIdStr parse error: " + userIdStr, e);
                 return;
             }
-
-            // Debug log
-            android.util.Log.d("ServiceDetails", "Launching BookingActivity with serviceId=" + serviceId + " and userId=" + userId);
 
             // Start BookingActivity
             Intent intent = new Intent(ServiceDetailsActivity.this, BookingActivity.class);

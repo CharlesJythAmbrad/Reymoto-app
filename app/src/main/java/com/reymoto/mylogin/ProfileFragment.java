@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,6 +35,7 @@ public class ProfileFragment extends Fragment {
     private static final String API_URL = "https://reymoto.swuitapp.com/App/profile.php";
     private String userId;
 
+    // ---------- UI ----------
     private TextView tvUserId, tvFirstName, tvLastName, tvEmail, tvPhone, tvPassword;
     private Button btnSave, btnLogout;
     private ImageView profileImage;
@@ -71,21 +71,21 @@ public class ProfileFragment extends Fragment {
 
         View view = inflater.inflate(R.layout.fragment_profile, container, false);
 
-        // ---------- Bind top-level views ----------
-        tvUserId = view.findViewById(R.id.tv_user_id);
+        // ---------- Top-level views ----------
+        tvUserId     = view.findViewById(R.id.tv_user_id);
         profileImage = view.findViewById(R.id.profile_image);
-        btnSave = view.findViewById(R.id.btn_save);
-        btnLogout = view.findViewById(R.id.btn_logout);
+        btnSave      = view.findViewById(R.id.btn_save);
+        btnLogout    = view.findViewById(R.id.btn_logout);
 
-        // ---------- Bind included rows ----------
+        // ---------- Rows ----------
         View rowFirstName = view.findViewById(R.id.row_first_name);
-
+        View rowLastName  = view.findViewById(R.id.row_last_name);   // ✅ Added
         View rowEmail     = view.findViewById(R.id.row_email);
         View rowPhone     = view.findViewById(R.id.row_phone);
         View rowPassword  = view.findViewById(R.id.row_password);
 
         tvFirstName = rowFirstName.findViewById(R.id.tv_value);
-
+        tvLastName  = rowLastName.findViewById(R.id.tv_value);       // ✅ Added
         tvEmail     = rowEmail.findViewById(R.id.tv_value);
         tvPhone     = rowPhone.findViewById(R.id.tv_value);
         tvPassword  = rowPassword.findViewById(R.id.tv_value);
@@ -101,11 +101,9 @@ public class ProfileFragment extends Fragment {
         });
 
         rowFirstName.setOnClickListener(v -> showEditDialog("Edit First Name", tvFirstName));
-
+        rowLastName.setOnClickListener(v -> showEditDialog("Edit Last Name", tvLastName));   // ✅ Added
         rowEmail.setOnClickListener(v -> showEditDialog("Edit Email", tvEmail));
         rowPhone.setOnClickListener(v -> showEditDialog("Edit Phone", tvPhone));
-
-        // ✅ Password change dialog
         rowPassword.setOnClickListener(v -> showPasswordDialog());
 
         fetchProfile();
@@ -127,12 +125,48 @@ public class ProfileFragment extends Fragment {
     }
 
     private void showPasswordDialog() {
-        LayoutInflater inflater = LayoutInflater.from(getActivity());
-        View dialogView = inflater.inflate(R.layout.dialog_change_password, null);
+        View dialogView = LayoutInflater.from(getActivity())
+                .inflate(R.layout.dialog_change_password, null);
 
         EditText etCurrent = dialogView.findViewById(R.id.et_current_password);
         EditText etNew     = dialogView.findViewById(R.id.et_new_password);
         EditText etConfirm = dialogView.findViewById(R.id.et_confirm_password);
+
+        ImageView ivToggleCurrent = dialogView.findViewById(R.id.iv_toggle_current);
+        ImageView ivToggleNew     = dialogView.findViewById(R.id.iv_toggle_new);
+        ImageView ivToggleConfirm = dialogView.findViewById(R.id.iv_toggle_confirm);
+
+        // Helper to toggle mask/unmask using transformation methods
+        View.OnClickListener toggleListener = v -> {
+            EditText target;
+            ImageView icon = (ImageView) v;
+
+            if (v == ivToggleCurrent)      target = etCurrent;
+            else if (v == ivToggleNew)     target = etNew;
+            else                            target = etConfirm;
+
+            boolean isMasked = target.getTransformationMethod()
+                    instanceof android.text.method.PasswordTransformationMethod;
+
+            if (isMasked) {
+                // Show plain text
+                target.setTransformationMethod(
+                        android.text.method.HideReturnsTransformationMethod.getInstance());
+                icon.setImageResource(R.drawable.ic_eye_open);
+            } else {
+                // Hide text (mask)
+                target.setTransformationMethod(
+                        android.text.method.PasswordTransformationMethod.getInstance());
+                icon.setImageResource(R.drawable.ic_eye_closed);
+            }
+
+            // Keep cursor at the end after toggling
+            target.setSelection(target.getText().length());
+        };
+
+        ivToggleCurrent.setOnClickListener(toggleListener);
+        ivToggleNew.setOnClickListener(toggleListener);
+        ivToggleConfirm.setOnClickListener(toggleListener);
 
         new AlertDialog.Builder(getActivity())
                 .setTitle("Change Password")
@@ -143,7 +177,8 @@ public class ProfileFragment extends Fragment {
                     String confirm = etConfirm.getText().toString().trim();
 
                     if (current.isEmpty() || newPwd.isEmpty() || confirm.isEmpty()) {
-                        Toast.makeText(getActivity(), "Please fill all fields.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(),
+                                "Please fill all fields.", Toast.LENGTH_SHORT).show();
                         return;
                     }
                     changePassword(current, newPwd, confirm);
@@ -168,7 +203,7 @@ public class ProfileFragment extends Fragment {
 
         client.newCall(request).enqueue(new Callback() {
             @Override public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                if (getActivity() != null)
+                if (isAdded())
                     requireActivity().runOnUiThread(() ->
                             Toast.makeText(getActivity(), "Network error", Toast.LENGTH_SHORT).show());
             }
@@ -180,26 +215,25 @@ public class ProfileFragment extends Fragment {
                     if (json.getBoolean("success")) {
                         JSONObject data = json.getJSONObject("data");
                         String first = data.optString("first_name", "");
-                        String last = data.optString("last_name", "");
+                        String last  = data.optString("last_name", "");
                         String email = data.optString("email", "");
                         String phone = data.optString("phone_number", "");
 
-                        if (getActivity() != null) {
+                        if (isAdded()) {
                             requireActivity().runOnUiThread(() -> {
                                 tvUserId.setText("User ID: " + userId);
                                 tvFirstName.setText(first);
                                 tvLastName.setText(last);
                                 tvEmail.setText(email);
                                 tvPhone.setText(phone);
-                                tvPassword.setText("********"); // Masked for security
+                                tvPassword.setText("********");
                             });
                         }
-                    } else {
-                        if (getActivity() != null)
-                            requireActivity().runOnUiThread(() ->
-                                    Toast.makeText(getActivity(),
-                                            json.optString("message"),
-                                            Toast.LENGTH_SHORT).show());
+                    } else if (isAdded()) {
+                        requireActivity().runOnUiThread(() ->
+                                Toast.makeText(getActivity(),
+                                        json.optString("message"),
+                                        Toast.LENGTH_SHORT).show());
                     }
                 } catch (Exception e) { e.printStackTrace(); }
             }
@@ -226,7 +260,7 @@ public class ProfileFragment extends Fragment {
 
         client.newCall(request).enqueue(new Callback() {
             @Override public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                if (getActivity() != null)
+                if (isAdded())
                     requireActivity().runOnUiThread(() ->
                             Toast.makeText(getActivity(), "Network error", Toast.LENGTH_SHORT).show());
             }
@@ -234,7 +268,7 @@ public class ProfileFragment extends Fragment {
             @Override public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
                 try {
                     JSONObject json = new JSONObject(response.body().string());
-                    if (getActivity() != null)
+                    if (isAdded())
                         requireActivity().runOnUiThread(() ->
                                 Toast.makeText(getActivity(),
                                         json.optString("message"),
@@ -258,7 +292,7 @@ public class ProfileFragment extends Fragment {
 
         client.newCall(request).enqueue(new Callback() {
             @Override public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                if (getActivity() != null)
+                if (isAdded())
                     requireActivity().runOnUiThread(() ->
                             Toast.makeText(getActivity(), "Network error", Toast.LENGTH_SHORT).show());
             }
@@ -266,7 +300,7 @@ public class ProfileFragment extends Fragment {
             @Override public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
                 try {
                     JSONObject json = new JSONObject(response.body().string());
-                    if (getActivity() != null)
+                    if (isAdded())
                         requireActivity().runOnUiThread(() ->
                                 Toast.makeText(getActivity(),
                                         json.optString("message"),

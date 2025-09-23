@@ -24,17 +24,18 @@
                 android:src="@drawable/logg" />
 
             <!-- Logo -->
+
+
+            <!-- Title -->
             <ImageView
                 android:id="@+id/logoImage"
                 android:layout_width="118dp"
                 android:layout_height="122dp"
-                android:layout_gravity="center"
+                android:layout_gravity="left"
                 android:contentDescription="Logo"
                 android:scaleType="fitCenter"
                 android:src="@drawable/logo" />
 
-
-            <!-- Title -->
             <TextView
                 android:id="@+id/txtTitle"
                 android:layout_width="match_parent"

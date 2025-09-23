@@ -17,7 +17,6 @@
             android:layout_height="280dp"
             android:layout_marginTop="-10dp">
 
-            <!-- Background Image -->
             <ImageView
                 android:id="@+id/backgroundImage"
                 android:layout_width="match_parent"
@@ -25,7 +24,6 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/logg" />
 
-            <!-- Logo -->
             <ImageView
                 android:id="@+id/logoImage"
                 android:layout_width="108dp"
@@ -37,7 +35,6 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/logo" />
 
-            <!-- Title Overlapping Bottom -->
             <TextView
                 android:id="@+id/welcomeTitle"
                 android:layout_width="match_parent"
@@ -48,18 +45,12 @@
                 android:textStyle="bold"
                 android:gravity="center"
                 android:layout_gravity="bottom"
-                android:layout_marginBottom="12dp"/>
+                android:layout_marginBottom="32dp"/>
+
+
         </FrameLayout>
 
-        <!-- Subtitle -->
-        <TextView
-            android:id="@+id/welcomeSubtitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="We missed you! Login in below."
-            android:textColor="@android:color/darker_gray"
-            android:textSize="14sp"
-            android:gravity="center" />
+
 
         <!-- Input Fields -->
         <LinearLayout
@@ -88,7 +79,7 @@
                 android:background="@drawable/editbox_bg"
                 android:inputType="textEmailAddress"/>
 
-            <!-- Password -->
+            <!-- Password with toggle -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -96,17 +87,35 @@
                 android:padding="12dp"
                 android:textSize="20dp"
                 android:textColor="@color/white"/>
-            <EditText
-                android:id="@+id/passwordEditText"
+
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="2dp"
-                android:hint="Password"
-                android:padding="12dp"
-                android:textColor="@android:color/white"
-                android:textColorHint="@android:color/darker_gray"
-                android:background="@drawable/editbox_bg"
-                android:inputType="textPassword"/>
+                android:background="@drawable/editbox_bg">
+
+                <EditText
+                    android:id="@+id/passwordEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="Password"
+                    android:padding="12dp"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="@android:color/darker_gray"
+                    android:inputType="textPassword"
+                    android:layout_toStartOf="@+id/iv_toggle_password"
+                    android:layout_toLeftOf="@+id/iv_toggle_password"
+                    android:background="@android:color/transparent"/>
+
+                <ImageView
+                    android:id="@+id/iv_toggle_password"
+                    android:layout_width="40dp"
+                    android:layout_height="match_parent"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_eye_closed"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentRight="true"/>
+            </RelativeLayout>
 
             <!-- Log In Button -->
             <Button
@@ -121,40 +130,34 @@
                 android:textStyle="bold"/>
         </LinearLayout>
 
-
-
-
-    <!-- Forgot Password + Sign Up horizontally, spaced apart -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="16dp"
-        android:layout_marginTop="10dp">
-
-        <!-- Forgot Password (left) -->
-        <TextView
-            android:id="@+id/forgotPasswordButton"
-            android:layout_width="0dp"
+        <!-- Forgot Password + Sign Up horizontally -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="start"
-            android:text="Forgot Password?"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold"/>
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:layout_marginTop="10dp">
 
-        <!-- Sign Up (right) -->
-        <Button
-            android:id="@+id/signUpLink"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Sign Up"
-            android:backgroundTint="#D32F2F"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold"/>
-    </LinearLayout>
-    </LinearLayout>
+            <TextView
+                android:id="@+id/forgotPasswordButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="start"
+                android:text="Forgot Password?"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
 
+            <Button
+                android:id="@+id/signUpLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sign Up"
+                android:backgroundTint="#D32F2F"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+    </LinearLayout>
 </ScrollView>

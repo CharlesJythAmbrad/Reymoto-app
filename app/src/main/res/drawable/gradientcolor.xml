@@ -6,7 +6,7 @@
         android:type="linear"
         android:angle="270"
         android:startColor="#FFFFFF"
-        android:endColor="#9370DB"
+        android:endColor="#D90000"
         android:useLevel="false" />
 
 </shape>

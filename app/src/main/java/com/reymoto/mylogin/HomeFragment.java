@@ -11,6 +11,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.SharedPreferences;
+import android.content.Context;
+
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -33,6 +36,8 @@ public class HomeFragment extends Fragment {
 
     private LinearLayout servicesContainer;
     private SearchView serviceSearch;
+    private TextView txtGreeting;
+
     private List<Service> allServices = new ArrayList<>();
     private LinearLayout serviceCarousel; // 🔹 Add this
 
@@ -45,6 +50,13 @@ public class HomeFragment extends Fragment {
         servicesContainer = view.findViewById(R.id.servicesContainer);
         serviceSearch = view.findViewById(R.id.serviceSearch);
         serviceCarousel = view.findViewById(R.id.serviceCarousel); // ✅ Get reference
+
+        txtGreeting = view.findViewById(R.id.txtGreeting);
+
+// ✅ Get user's first name from SharedPreferences
+        SharedPreferences prefs = requireContext().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE);
+        String firstName = prefs.getString("first_name", "User"); // default if not found
+        txtGreeting.setText("Hi, " + firstName);
 
         // ✅ Change hint and text color of SearchView
         int searchSrcTextId = serviceSearch.getContext().getResources()

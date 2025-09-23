@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="#121212"
     android:padding="16dp"
-    android:fillViewport="true">   <!-- ✅ Ensures scrolling even on large screens -->
+    android:fillViewport="true">
 
     <LinearLayout
         android:orientation="vertical"
@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal">
 
-        <!-- Top Profile Card -->
+        <!-- 🟢 Top Profile Card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -36,7 +36,8 @@
                     android:src="@drawable/logo"
                     android:background="@drawable/circle_shape"
                     android:scaleType="centerCrop"
-                    android:clipToOutline="true" />
+                    android:clipToOutline="true"
+                    android:contentDescription="Profile Photo" />
 
                 <Button
                     android:id="@+id/btn_edit_photo"
@@ -61,7 +62,7 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Info Section -->
+        <!-- 🟢 Account Details -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -86,23 +87,31 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="12dp" />
 
+                <!-- First Name -->
                 <include
                     layout="@layout/item_profile_row_dark"
                     android:id="@+id/row_first_name"
                     android:tag="First Name" />
 
+                <!-- Last Name (NEW) -->
+                <include
+                    layout="@layout/item_profile_row_dark"
+                    android:id="@+id/row_last_name"
+                    android:tag="Last Name" />
 
-
+                <!-- Email -->
                 <include
                     layout="@layout/item_profile_row_dark"
                     android:id="@+id/row_email"
                     android:tag="Email" />
 
+                <!-- Phone -->
                 <include
                     layout="@layout/item_profile_row_dark"
                     android:id="@+id/row_phone"
                     android:tag="Phone Number" />
 
+                <!-- Password -->
                 <include
                     layout="@layout/item_profile_row_dark"
                     android:id="@+id/row_password"
@@ -110,7 +119,7 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Action Buttons -->
+        <!-- 🟢 Action Buttons -->
         <Button
             android:id="@+id/btn_save"
             android:layout_width="match_parent"
